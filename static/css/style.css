@@ -1,0 +1,178 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* NAVBAR */
+.navbar {
+    height: 70px;
+    background: linear-gradient(90deg, #1abc9c, #16a085);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.nav-item {
+    color: yellow;
+    margin-right: 20px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.nav-item:hover {
+    color: white;
+    text-shadow: 0 0 10px yellow;
+}
+
+.title {
+    color: cyan;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.logo {
+    width: 45px;
+    margin-left: 10px;
+}
+
+body {
+    background: linear-gradient(
+        135deg,
+        #e8f5e9,
+        #c8e6c9,
+        #b2dfdb
+    );
+}
+
+.frame-2 {
+    display: flex;
+    width: 100%;
+    height: calc(100vh - 70px); /* navbar height */
+    overflow: hidden;
+}
+
+.frame-left {
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.frame-right {
+    width: 50%;
+    height: 100%;
+    background-image: url("../images/bg-left.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+.left-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* This makes the image look like the sample image */
+    display: block;
+}
+
+/* CARD */
+.welcome-card {
+    width: 85%;
+    max-width: 550px;
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    animation: floatCard 3s ease-in-out infinite;
+    text-align: left;
+}
+
+.welcome-card h1 {
+    font-size: 36px;
+}
+
+.welcome-card h1 span {
+    color: #16a085;
+}
+
+.welcome-card h2 {
+    margin: 15px 0;
+    color: #2e7d32;
+}
+
+.welcome-card p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #333;
+}
+@keyframes floatCard {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+    100% { transform: translateY(0); }
+}
+
+
+
+.start-btn {
+    margin-top: 25px;
+    padding: 12px 30px;
+    background: #16a085;
+    border: none;
+    color: white;
+    font-size: 16px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+.start-btn:hover {
+    background: #1abc9c;
+    box-shadow: 0 0 20px #1abc9c;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 12px;
+    background: #117a65;
+    color: white;
+    font-size: 14px;
+}
+.logo {
+    width: 80px;        /* Increased from 45px to 80px - adjust as needed */
+    height: auto;       /* Keeps the image from looking stretched */
+    margin-left: 15px;
+    vertical-align: middle; /* Aligns it nicely with the "AUDIOSHIELD" text */
+    filter: drop-shadow(0 0 5px rgba(0, 255, 255, 0.5)); /* Adds a slight cyan glow */
+}
+/* Ensure the body stacks content vertically */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* The frame should take up all available space, pushing footer down */
+.upload-frame {
+    flex: 1; 
+    display: flex;
+    flex-direction: column; /* Stacks container and results vertically if needed */
+    justify-content: center;
+    align-items: center;
+}
+
+/* Ensure the footer stays at the very bottom of the viewport */
+.footer-fixed {
+    width: 100%;
+    background: #04464d;
+    padding: 15px 0;
+    text-align: center;
+    margin-top: auto; /* Pushes it to the bottom */
+}

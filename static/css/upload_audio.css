@@ -1,0 +1,871 @@
+:root {
+    --neon-cyan: #00f2ff;
+    --neon-pink: #ff0055;
+    --dark-bg: #050a18;
+    --card-bg: rgba(10, 15, 25, 0.95);
+}
+
+/* ================= BODY ================= */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background: var(--dark-bg);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ================= MAIN FRAME ================= */
+.upload-frame {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.main-container {
+    display: flex;
+    gap: 40px;
+    width: 100%;
+    max-width: 1200px;
+    align-items: flex-start;
+}
+
+/* ================= LEFT CARD ================= */
+.cyber-card {
+    flex: 1;
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 35px;
+    border: 1px solid rgba(0, 242, 255, 0.3);
+    position: relative;
+    transition: 0.4s ease;
+}
+
+.cyber-card:hover {
+    box-shadow: 0 0 40px rgba(0, 242, 255, 0.3);
+}
+
+/* ================= RIGHT RESULT CARD ================= */
+.result-card {
+    flex: 1;
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 35px;
+    border: 1px solid rgba(255, 0, 85, 0.3);
+    transition: 0.4s ease;
+}
+
+.result-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 40px rgba(255, 0, 85, 0.4);
+}
+
+/* ================= HEADER ================= */
+.lab-header h1 {
+    color: white;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.lab-header span {
+    color: var(--neon-cyan);
+    text-shadow: 0 0 10px var(--neon-cyan);
+}
+
+.status-badge {
+    font-size: 12px;
+    color: #4ade80;
+}
+
+.blink {
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* ================= DROP ZONE ================= */
+.drop-zone {
+    margin-top: 25px;
+    padding: 40px;
+    border: 2px dashed var(--neon-cyan);
+    border-radius: 15px;
+    text-align: center;
+    cursor: pointer;
+    position: relative;
+    transition: 0.3s ease;
+}
+
+.drop-zone:hover {
+    background: rgba(0, 242, 255, 0.05);
+}
+
+.upload-icon {
+    font-size: 40px;
+    color: var(--neon-cyan);
+    margin-bottom: 10px;
+}
+
+.drop-zone h3 {
+    color: white;
+    margin: 5px 0;
+}
+
+.drop-zone p {
+    color: #888;
+}
+
+/* ================= LASER SCAN ================= */
+.laser {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--neon-cyan);
+    box-shadow: 0 0 15px var(--neon-cyan);
+    display: none;
+    animation: scan 2.5s linear infinite;
+}
+
+@keyframes scan {
+    0% { top: 0; opacity: 0; }
+    50% { top: 100%; opacity: 1; }
+    100% { top: 0; opacity: 0; }
+}
+
+/* ================= BUTTON ================= */
+.neon-btn {
+    margin-top: 25px;
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--neon-cyan);
+    background: transparent;
+    color: var(--neon-cyan);
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+    letter-spacing: 1px;
+}
+
+.neon-btn:hover {
+    background: var(--neon-cyan);
+    color: black;
+    box-shadow: 0 0 25px var(--neon-cyan);
+}
+
+/* ================= AUDIO PREVIEW ================= */
+.audio-player-card {
+    margin-top: 20px;
+}
+
+audio {
+    width: 100%;
+    filter: invert(1);
+}
+
+/* ================= RESULT SECTION ================= */
+.result-title {
+    color: white;
+    text-align: center;
+}
+
+.verdict-box {
+    text-align: center;
+    margin-top: 20px;
+}
+
+#verdictText {
+    font-size: 40px;
+    margin-top: 10px;
+    text-transform: uppercase;
+}
+
+/* ================= CHART ================= */
+.chart-container {
+    width: 260px;
+    margin: 25px auto;
+}
+
+/* ================= STATS ================= */
+.stats {
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 0;
+    color: #bbb;
+    font-size: 14px;
+}
+
+#realValue {
+    color: var(--neon-cyan);
+    font-weight: bold;
+}
+
+#fakeValue {
+    color: var(--neon-pink);
+    font-weight: bold;
+}
+
+/* ================= DOWNLOAD BUTTON ================= */
+.download-btn {
+    margin-top: 20px;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--neon-pink);
+    background: transparent;
+    color: var(--neon-pink);
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.download-btn:hover {
+    background: var(--neon-pink);
+    color: black;
+    box-shadow: 0 0 25px var(--neon-pink);
+}
+
+/* ================= MESSAGE BOX ================= */
+.message-box {
+    margin-top: 15px;
+    padding: 10px;
+    text-align: center;
+    display: none;
+    font-size: 14px;
+}
+
+.success-msg {
+    color: #4ade80;
+}
+
+.error-msg {
+    color: #ff4d4d;
+}
+
+/* ================= FOOTER ================= */
+footer {
+    padding: 15px;
+    text-align: center;
+    background: #030712;
+    color: #f2efef;
+    font-size: 14px;
+}
+
+/* Container to stack or side-by-side cards */
+.result-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* New Forensic Card Design */
+.forensic-card {
+    background: rgba(15, 5, 25, 0.98); /* Slightly darker purple tint */
+    border-radius: 20px;
+    padding: 30px;
+    border: 1px solid #bc13fe; /* Neon Purple Border */
+    box-shadow: 0 0 20px rgba(188, 19, 254, 0.2);
+    animation: slideIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.forensic-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(188, 19, 254, 0.3);
+    padding-bottom: 10px;
+}
+
+.forensic-icon {
+    color: #bc13fe;
+    font-size: 24px;
+    animation: pulse 2s infinite;
+}
+
+.forensic-header h3 {
+    color: #ffffff;
+    letter-spacing: 2px;
+    font-size: 18px;
+    margin: 0;
+}
+
+/* Larger Radar Container */
+.radar-container {
+    width: 100%;
+    max-width: 400px; /* Increased size */
+    margin: 0 auto;
+    padding: 10px;
+}
+
+.source-badge {
+    margin-top: 20px;
+    background: rgba(188, 19, 254, 0.1);
+    border: 1px solid #bc13fe;
+    padding: 10px;
+    text-align: center;
+    border-radius: 8px;
+}
+
+#fakeReasonText {
+    color: #bc13fe;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-family: 'Courier New', Courier, monospace;
+}
+/* Ensure the body stacks content vertically */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* The frame should take up all available space, pushing footer down */
+.upload-frame {
+    flex: 1; 
+    display: flex;
+    flex-direction: column; /* Stacks container and results vertically if needed */
+    justify-content: center;
+    align-items: center;
+}
+
+/* Ensure the footer stays at the very bottom of the viewport */
+.footer-fixed {
+    width: 100%;
+    background:#04464d;
+    padding: 15px 0;
+    text-align: center;
+    margin-top: auto; /* Pushes it to the bottom */
+}
+.radar-container {
+    width: 100%;
+    height: 400px; /* Force a larger height */
+    margin: 10px auto;
+    position: relative;
+}
+
+/* Animations */
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(50px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse {
+    0% { filter: drop-shadow(0 0 2px #bc13fe); }
+    50% { filter: drop-shadow(0 0 10px #bc13fe); }
+    100% { filter: drop-shadow(0 0 2px #bc13fe); }
+}
+/* ================= SCANNING ANIMATION ================= */
+
+.scan-animation {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 10, 20, 0.8);
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    backdrop-filter: blur(3px);
+    z-index: 5;
+}
+
+.scan-circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 4px solid var(--neon-cyan);
+    box-shadow: 0 0 25px var(--neon-cyan);
+    animation: pulseCircle 1.3s infinite alternate;
+}
+
+@keyframes pulseCircle {
+    from { transform: scale(0.8); opacity: 0.6; }
+    to { transform: scale(1.1); opacity: 1; }
+}
+
+.scan-grid {
+    width: 160px;
+    height: 160px;
+    border: 1px solid rgba(0, 242, 255, 0.4);
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 242, 255, 0.1),
+        rgba(0, 242, 255, 0.1) 4px,
+        transparent 4px,
+        transparent 10px
+    );
+    animation: gridMove 2s linear infinite;
+}
+
+@keyframes gridMove {
+    0% { background-position-y: 0; }
+    100% { background-position-y: 40px; }
+}
+
+.scanning-text {
+    color: var(--neon-cyan);
+    font-size: 16px;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px var(--neon-cyan);
+    animation: blinkText 1.5s infinite;
+}
+
+@keyframes blinkText {
+    50% { opacity: 0.3; }
+}
+/* ============================================================
+    BLUE NEON SCANNING ANIMATION OVERLAY
+============================================================ */
+.scan-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(5, 10, 25, 0.95);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+/* Grid Background */
+.scan-grid {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 242, 255, 0.04) 0px,
+        rgba(0, 242, 255, 0.04) 1px,
+        transparent 2px
+    ),
+    repeating-linear-gradient(
+        to right,
+        rgba(0, 242, 255, 0.04) 0px,
+        rgba(0, 242, 255, 0.04) 1px,
+        transparent 2px
+    );
+    animation: gridMove 4s linear infinite;
+}
+
+@keyframes gridMove {
+    from { transform: translateY(0); }
+    to { transform: translateY(40px); }
+}
+
+/* Scan Circle */
+.scan-center {
+    position: relative;
+    width: 240px;
+    height: 240px;
+}
+
+.pulse-ring {
+    position: absolute;
+    top: 0; left: 0;
+    width: 240px;
+    height: 240px;
+    border: 3px solid rgba(0, 242, 255, 0.5);
+    border-radius: 50%;
+    animation: pulseRing 2s infinite ease-out;
+}
+
+@keyframes pulseRing {
+    0% { transform: scale(0.7); opacity: 1; }
+    100% { transform: scale(1.4); opacity: 0; }
+}
+
+.pulse-core {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 50px; height: 50px;
+    background: #00f2ff;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 25px #00f2ff;
+    animation: pulseCore 1.5s infinite alternate;
+}
+
+@keyframes pulseCore {
+    from { transform: translate(-50%, -50%) scale(1); }
+    to { transform: translate(-50%, -50%) scale(1.3); }
+}
+
+/* Text */
+.scanning-text {
+    margin-top: 270px;
+    text-align: center;
+    color: #00f2ff;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    animation: blinkText 1.4s infinite;
+}
+
+@keyframes blinkText {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+
+/* ================= REAL vs FAKE COMPARISON ================= */
+
+.comparison-card {
+    margin-top: 25px;
+    padding: 25px;
+    background: rgba(10, 20, 35, 0.9);
+    border: 1px solid #00f2ff;
+    border-radius: 15px;
+    animation: fadeIn 0.6s ease;
+}
+
+.comp-title {
+    text-align: center;
+    font-size: 18px;
+    color: #00f2ff;
+    margin-bottom: 15px;
+}
+
+.compare-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    align-items: center;
+}
+
+.real-col, .fake-col {
+    width: 40%;
+}
+
+.real-col h4 {
+    color: #00f2ff;
+}
+
+.fake-col h4 {
+    color: #ff0055;
+}
+
+.real-col ul li, .fake-col ul li {
+    color: #ccc;
+    margin: 6px 0;
+}
+
+/* ===== ARROW ANIMATION ===== */
+.arrow-anim {
+    width: 70px;
+    display: flex;
+    justify-content: center;
+}
+
+.arrow {
+    width: 45px;
+    height: 4px;
+    background: #00f2ff;
+    position: relative;
+    animation: pulseArrow 1.3s infinite ease-in-out;
+}
+
+.arrow::after {
+    content: "";
+    position: absolute;
+    right: -12px;
+    top: -6px;
+    border-top: 7px solid transparent;
+    border-bottom: 7px solid transparent;
+    border-left: 12px solid #00f2ff;
+}
+
+@keyframes pulseArrow {
+    0% { transform: translateX(0); opacity: 0.6; }
+    50% { transform: translateX(12px); opacity: 1; }
+    100% { transform: translateX(0); opacity: 0.6; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* ================= UPDATED REAL vs FAKE COMPARISON WITH GLOW ================= */
+
+.comparison-card {
+    margin-top: 25px;
+    padding: 25px;
+    background: rgba(10, 20, 35, 0.9);
+    border: 1px solid rgba(0, 242, 255, 0.5);
+    border-radius: 15px;
+    animation: fadeIn 0.8s ease-out;
+    /* Main Card Glow */
+    box-shadow: 0 0 15px rgba(0, 242, 255, 0.1); 
+}
+
+.real-col, .fake-col {
+    width: 45%;
+    padding: 15px;
+    border-radius: 12px;
+    transition: 0.3s ease;
+}
+
+/* Real Column Glow */
+.real-col {
+    border: 1px solid rgba(0, 242, 255, 0.2);
+    background: rgba(0, 242, 255, 0.03);
+}
+.real-col:hover {
+    box-shadow: 0 0 20px rgba(0, 242, 255, 0.2);
+    border-color: var(--neon-cyan);
+}
+
+.real-col h4 {
+    color: var(--neon-cyan);
+    text-shadow: 0 0 8px rgba(0, 242, 255, 0.6);
+    margin-top: 0;
+}
+
+/* Fake Column Glow */
+.fake-col {
+    border: 1px solid rgba(255, 0, 85, 0.2);
+    background: rgba(255, 0, 85, 0.03);
+}
+.fake-col:hover {
+    box-shadow: 0 0 20px rgba(255, 0, 85, 0.3);
+    border-color: var(--neon-pink);
+}
+
+.fake-col h4 {
+    color: var(--neon-pink);
+    text-shadow: 0 0 8px rgba(255, 0, 85, 0.6);
+    margin-top: 0;
+}
+
+/* Glowing List Items */
+.comparison-card ul li {
+    list-style: none;
+    position: relative;
+    padding-left: 20px;
+    margin: 10px 0;
+    font-size: 13px;
+}
+
+.real-col ul li::before {
+    content: "●";
+    color: var(--neon-cyan);
+    position: absolute;
+    left: 0;
+    text-shadow: 0 0 5px var(--neon-cyan);
+}
+
+.fake-col ul li::before {
+    content: "●";
+    color: var(--neon-pink);
+    position: absolute;
+    left: 0;
+    text-shadow: 0 0 5px var(--neon-pink);
+}
+
+.arrow-anim .arrow {
+    box-shadow: 0 0 10px var(--neon-cyan);
+}
+
+/* ================= FORENSIC CARD GLOW ================= */
+.forensic-card {
+    /* ... existing styles ... */
+    border: 1px solid #bc13fe;
+    box-shadow: 0 0 15px rgba(188, 19, 254, 0.4), 
+                inset 0 0 10px rgba(188, 19, 254, 0.2);
+    animation: slideIn 0.6s ease, forensicPulse 4s infinite alternate;
+}
+
+@keyframes forensicPulse {
+    0% { box-shadow: 0 0 15px rgba(188, 19, 254, 0.4); }
+    100% { box-shadow: 0 0 30px rgba(188, 19, 254, 0.6); }
+}
+
+.forensic-icon {
+    text-shadow: 0 0 10px #bc13fe;
+}
+
+/* ================= COMPARISON CARD GLOW ================= */
+.comparison-card {
+    border: 1px solid rgba(0, 242, 255, 0.3);
+    box-shadow: 0 0 20px rgba(0, 242, 255, 0.15);
+}
+
+/* Individual Column Glows */
+.real-col {
+    border-radius: 10px;
+    padding: 10px;
+    border: 1px solid transparent;
+    transition: 0.3s;
+}
+
+.real-col:hover {
+    background: rgba(0, 242, 255, 0.05);
+    border: 1px solid var(--neon-cyan);
+    box-shadow: 0 0 15px rgba(0, 242, 255, 0.3);
+}
+
+.fake-col {
+    border-radius: 10px;
+    padding: 10px;
+    border: 1px solid transparent;
+    transition: 0.3s;
+}
+
+.fake-col:hover {
+    background: rgba(185, 154, 164, 0.79);
+    border: 1px solid var(--neon-pink);
+    box-shadow: 0 0 15px rgba(255, 0, 85, 0.3);
+}
+
+/* Glow for the Headings */
+.real-col h4 {
+    text-shadow: 0 0 8px var(--neon-cyan);
+}
+
+.fake-col h4 {
+    text-shadow: 0 0 8px var(--neon-pink);
+}
+
+/* Arrow Glow */
+.arrow {
+    box-shadow: 0 0 10px var(--neon-cyan);
+}
+
+/* ============================================================
+   NEW PERFECT GRID LAYOUT (REPLACES OLD FLEX LAYOUT)
+============================================================ */
+.main-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1.2fr; /* Perfect balanced layout */
+    gap: 30px;
+    width: 100%;
+    max-width: 1500px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* Upload (Left) */
+.upload-side {
+    height: 100%;
+}
+
+/* Center result card */
+.result-card {
+    height: 100%;
+}
+
+/* Right side → forensic + comparison stacked */
+.forensic-card,
+.comparison-card {
+    width: 100%;
+}
+
+/* Stack forensic + comparison beautifully */
+.forensic-card + .comparison-card {
+    margin-top: 25px;
+}
+
+/* ============================================================
+   NEON HOVER GLOW EFFECT FOR ALL CARDS
+============================================================ */
+.cyber-card,
+.result-card,
+.forensic-card,
+.comparison-card {
+    transition: 0.25s ease-in-out;
+}
+
+.cyber-card:hover {
+    box-shadow: 0 0 30px rgba(0, 242, 255, 0.5);
+    transform: translateY(-5px);
+}
+
+.result-card:hover {
+    box-shadow: 0 0 30px rgba(255, 0, 85, 0.5);
+    transform: translateY(-5px);
+}
+
+.forensic-card:hover {
+    box-shadow: 0 0 30px rgba(188, 19, 254, 0.6);
+    transform: translateY(-5px);
+}
+
+.comparison-card:hover {
+    box-shadow: 0 0 30px rgba(0, 242, 255, 0.4);
+    transform: translateY(-5px);
+}
+
+/* ============================================================
+   RESPONSIVE DESIGN (TABLETS + MOBILES)
+============================================================ */
+@media screen and (max-width: 1100px) {
+    .main-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .forensic-card,
+    .comparison-card {
+        grid-column: span 2;
+    }
+}
+
+@media screen and (max-width: 750px) {
+    .main-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .cyber-card,
+    .result-card,
+    .forensic-card,
+    .comparison-card {
+        grid-column: span 1;
+        width: 100%;
+    }
+}
+
+
+
+
+
+
+
+/* ================= 10-03-26 feature ================= */
+/* Ensure map fills container and matches cyber theme */
+#map {
+    z-index: 1;
+    cursor: crosshair;
+}
+
+.map-card:hover {
+    border-color: var(--neon-purple);
+    box-shadow: 0 0 20px 2px rgba(188, 19, 254, 0.4);
+}
+
+/* Hide Leaflet attribution for a cleaner "Internal Tool" look */
+.leaflet-control-attribution {
+    display: none !important;
+}
+
+/* Custom Marker Glow */
+.leaflet-interactive {
+    filter: drop-shadow(0 0 5px currentColor);
+}

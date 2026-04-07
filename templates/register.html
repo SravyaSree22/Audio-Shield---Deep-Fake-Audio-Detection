@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register | AudioShield</title>
+    <!-- <link rel="stylesheet" href="css/style.css"> -->
+    <link rel="stylesheet" href="css/register.css">
+    <!-- <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"> -->
+     <!-- <link rel="stylesheet" href="{{ url_for('static', filename='css/register.css') }}"> -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/register.css') }}">
+
+
+</head>
+<body class="register-body">
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="nav-left">
+        <a href="/" class="nav-item ">Home</a>
+        <a href="/about" class="nav-item">About Project</a>
+    <a href="/register" class="nav-item">Register</a>
+    <a href="/dashboard" class="nav-item">Dashboard</a>
+        <a href="/login" class="nav-item">Login</a>
+        
+        <a href="/accuracy" class="nav-item">Accuracy</a>
+    </div>
+
+    <div class="nav-right">
+        <span class="title">AUDIOSHIELD</span>
+        <img src="{{ url_for('static', filename='images/logo.png.png') }}" class="logo">
+    </div>
+</nav>
+
+<!-- FRAME 2 -->
+<div class="register-container">
+
+    <!-- LEFT BACKGROUND IMAGE -->
+    <div class="register-bg"></div>
+
+    <!-- RIGHT CARD -->
+    <div class="register-card">
+        <h2>Create Account</h2>
+
+        <!-- <form id="registerForm">
+            <input type="text" id="username" placeholder="Username" required>
+            <input type="email" id="email" placeholder="Email" required>
+            <input type="password" id="password" placeholder="Password" required>
+            <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+
+            <button type="submit">Register</button>
+        </form> -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<form id="registerForm" class="form-box">
+    <input type="text" id="username" placeholder="Username" required>
+    <input type="email" id="email" placeholder="Email" required>
+    
+    <div class="password-wrapper">
+        <input type="password" id="password" placeholder="Password" required>
+        <i class="fa-solid fa-eye toggle-password" onclick="togglePass('password', this)"></i>
+    </div>
+
+    <div class="password-wrapper">
+        <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+        <i class="fa-solid fa-eye toggle-password" onclick="togglePass('confirmPassword', this)"></i>
+    </div>
+
+    <button type="submit">Register</button>
+</form>
+
+        <p class="login-text">
+            Already a user? <a href="/login">Login</a>
+        </p>
+
+        <!-- MESSAGE BOX (SUCCESS / ERROR) -->
+        <!-- <div id="messageBox"></div> -->
+         <div id="messageBox" style="display:none;"></div>
+
+    </div>
+
+</div>
+<footer>
+    © 2026 | AudioShield – Deepfake Audio Detection System
+</footer>
+
+<script src="{{ url_for('static', filename='js/register.js') }}"></script>
+
+</body>
+</html>
+
+<!-- JS FILE -->
+<!-- <script src="{{ url_for('static', filename='js/register.js') }}"></script>
+
+
+
+<footer>
+    © 2026 | AudioShield – Deepfake Audio Detection System
+</footer>
+
+
+</body>
+</html> -->

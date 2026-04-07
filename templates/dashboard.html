@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard | AudioShield</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body class="dashboard-page">
+
+<!-- ================================ -->
+<!-- NAVBAR (unchanged as you wanted) -->
+<!-- ================================ -->
+<nav class="navbar">
+    <div class="nav-left">
+        <a href="/" class="nav-item">Home</a>
+        <a href="/about" class="nav-item">About Project</a>
+        <a href="/register" class="nav-item">Register</a>
+            <a href="/login" class="nav-item">Login</a>
+        <a href="/dashboard" class="nav-item">Dashboard</a>
+        <a href="/accuracy" class="nav-item">Accuracy</a>
+    </div>
+
+    <div class="nav-right">
+        <span class="title">AUDIOSHIELD</span>
+        <img src="{{ url_for('static', filename='images/logo.png.png') }}" class="logo">
+    </div>
+</nav>
+
+
+<!-- ================================ -->
+<!-- MAIN DASHBOARD CONTENT -->
+<!-- ================================ -->
+<div class="dashboard-container">
+
+    <!-- HEADER TITLE -->
+    <div class="dashboard-header">
+        <h1>Welcome, {{ username }}</h1>
+        <p>Your personalized AudioShield control center.</p>
+    </div>
+
+    <!-- ===================== -->
+    <!-- TOP STAT CARDS -->
+    <!-- ===================== -->
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <i class="fa-solid fa-waveform-lines stat-icon"></i>
+            <h3>{{ total_files }}</h3>
+            <p>Total Audio Files Analyzed</p>
+        </div>
+
+        <div class="stat-card">
+            <i class="fa-solid fa-check-circle stat-icon real"></i>
+            <h3>{{ real_count }}</h3>
+            <p>Authentic Audio</p>
+        </div>
+
+        <div class="stat-card">
+            <i class="fa-solid fa-triangle-exclamation stat-icon fake"></i>
+            <h3>{{ fake_count }}</h3>
+            <p>Deepfake Detected</p>
+        </div>
+
+    </div>
+
+
+    <!-- ===================== -->
+    <!-- HISTORY TABLE -->
+    <!-- ===================== -->
+    <div class="history-section">
+        <h2>Neural Analysis History</h2>
+
+        {% if history|length == 0 %}
+            <p style="opacity: 0.7; margin: 15px 0;">No analysis records yet.</p>
+        {% else %}
+        <div class="table-container">
+        <table class="history-table">
+            <thead>
+            <tr>
+                <th>Audio ID</th>
+                <th>File Name</th>
+                <th>Verdict</th>
+                <th>Confidence</th>
+                <th>Pitch Var.</th>
+                <th>Energy Var.</th>
+                <th>Spectral Flat.</th>
+                <th>Date</th>
+                <th>Report</th>
+            </tr>
+            </thead>
+            <tboady>
+            {% for row in history %}
+            <tr>
+                <td>{{ row.audio_id }}</td>
+                <td class="file-name-cell" title="{{ row.file_name }}">{{ row.file_name }}</td>
+
+                <td>
+                    {% if row.prediction == 'DEEPFAKE' %}
+                        <span class="tag fake">Deepfake</span>
+                    {% else %}
+                        <span class="tag real">Authentic</span>
+                    {% endif %}
+                </td>
+
+               <td class="confidence-cell">{{ row.confidence }}%</td>
+                <td class="metric-cell">{{ "%.2f"|format(row.pitch_variation|float) }}</td>
+                    <td class="metric-cell">{{ "%.2f"|format(row.energy_variation|float) }}</td>
+                    <td class="metric-cell">{{ "%.2f"|format(row.spectral_flatness|float) }}</td>
+                <td>{{ row.processed_at }}</td>
+
+                <td>
+                    <a href="/download_report/{{ row.result_id }}" class="download-btn">
+                        <i class="fa-solid fa-download"></i>
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        </div>
+        {% endif %}
+    </div>
+
+
+    <!-- ===================== -->
+    <!-- CHART -->
+    <!-- ===================== -->
+    <div class="chart-section">
+        <h2>AudioShield Detection Overview</h2>
+
+        <canvas id="summaryChart"
+            data-real="{{ real_count }}"
+            data-fake="{{ fake_count }}">
+        </canvas>
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+    © 2026 | AudioShield – Deepfake Audio Detection System
+</footer>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+</html>

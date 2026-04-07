@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AudioShield | Forensic Lab</title>
+
+    <!-- Global CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/upload_audio.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!--for The "Deepfake Origin" Map (Geolocation API)-->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar">
+    <div class="nav-left">
+        <a href="/" class="nav-item">Home</a>
+        <a href="/about" class="nav-item">About Project</a>
+        <a href="/register" class="nav-item">Register</a>
+        <a href="/dashboard" class="nav-item">Dashboard</a>
+        <a href="/login" class="nav-item">Login</a>
+        
+        <a href="/accuracy" class="nav-item">Accuracy</a>
+    </div>
+
+    <div class="nav-right">
+        <span class="title">AUDIOSHIELD</span>
+        <img src="{{ url_for('static', filename='images/logo.png.png') }}" class="logo">
+    </div>
+</nav>
+
+<!-- ================= MAIN FRAME ================= -->
+<div class="upload-frame" id="uploadFrame">
+
+    <div class="main-container" >
+
+        <!-- ================= LEFT SIDE (UPLOAD SECTION) ================= -->
+        <div class="cyber-card upload-side" >
+
+            <header class="lab-header">
+                <h1>VOICE <span>ANALYSIS</span></h1>
+                <div class="status-badge">
+                    <span class="blink">●</span> AI SYSTEM ACTIVE
+                </div>
+            </header>
+
+            <!-- DROP ZONE -->
+            <div class="drop-zone" id="dropZone">
+                <div class="laser"></div>
+                            <!-- SCANNING ANIMATION -->
+            <!-- ================= SCANNING ANIMATION OVERLAY ================= -->
+<div id="scanAnimation" class="scan-overlay" style="display:none;">
+    <div class="scan-grid"></div>
+
+    <div class="scan-center">
+        <div class="pulse-ring"></div>
+        <div class="pulse-core"></div>
+        <h2 class="scanning-text">SCANNING AUDIO...</h2>
+    </div>
+</div>
+
+
+                <div class="drop-zone-content">
+                    <i class="fas fa-microphone-alt upload-icon"></i>
+                    <h3>SYSTEM READY</h3>
+                    <p>Upload WAV / MP3 Audio</p>
+                    <input type="file" id="audioInput" accept="audio/*" hidden>
+                </div>
+            </div>
+
+            <!-- BUTTON -->
+            <button class="neon-btn" id="scanBtn">
+                SUBMIT ANALYSIS
+            </button>
+
+            <!-- MESSAGE BOX -->
+            <div id="messageBox" class="message-box"></div>
+
+            <!-- AUDIO PREVIEW -->
+            <div id="audioPreviewSection" class="audio-player-card" style="display:none;">
+                <audio id="mainAudio" controls></audio>
+            </div>
+
+        </div>
+
+        <!-- ================= RIGHT SIDE (RESULT SECTION) ================= -->
+        <div class="result-card " id="resultCard" style="display:none;">
+
+            <h2 class="result-title">NEURAL SCAN REPORT</h2>
+
+            <div class="verdict-box">
+                <span class="label" style="color: white; opacity: 0.8;">FINAL VERDICT</span>
+                <h1 id="verdictText">---</h1>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="resultChart"></canvas>
+            </div>
+            <!-- <div class="chart-container" id="forensicSection" style="display:none;">
+    <h3 style="text-align:center;">Forensic Source Analysis</h3>
+    <canvas id="forensicRadar"></canvas>
+</div>
+<p id="fakeReasonText"
+       style="color:#ff0055; font-weight:600; margin-top:12px;" width="450" height="450">
+    </p> -->
+
+
+            <div class="stats">
+                <div class="stat-row">
+                    <span>Authenticity (Real):</span>
+                    <span id="realValue">0%</span>
+                </div>
+                <div class="stat-row">
+                    <span>Manipulation (Fake):</span>
+                    <span id="fakeValue">0%</span>
+                </div>
+            </div>
+
+            <button id="downloadPdf" class="download-btn">
+                DOWNLOAD FORENSIC REPORT (PDF)
+            </button>
+
+        </div>
+        <div class="forensic-card " id="forensicSection" style="display:none;">
+        <div class="forensic-header">
+            <i class="fas fa-fingerprint forensic-icon"></i>
+            <h3>FORENSIC SOURCE ANALYSIS</h3>
+        </div>
+        <div class="radar-container">
+            <canvas id="forensicRadar"></canvas>
+        </div>
+        <div class="source-badge">
+            <span id="fakeReasonText"></span>
+        </div>
+
+    </div>
+
+    <!-- ================= REAL vs FAKE COMPARISON ================= -->
+<div class="comparison-card " id="comparisonCard" style="display:none;">
+    <h3 class="comp-title">REAL vs FAKE ANALYSIS</h3>
+
+    <div class="compare-container">
+
+        <div class="real-col">
+            <h4>REAL VOICE</h4>
+            <ul>
+                <li>Smooth Pitch Variations</li>
+                <li>Natural Breathing Sounds</li>
+                <li>Emotion & Tone Variability</li>
+                <li>Background Natural Noise</li>
+            </ul>
+        </div>
+
+        <div class="arrow-anim">
+            <span class="arrow"></span>
+        </div>
+
+        <div class="fake-col">
+            <h4>FAKE VOICE (Detected)</h4>
+            <ul>
+                <li>Flat or Robotic Pitch</li>
+                <li>No Breathing Sound Artifacts</li>
+                <li>Emotionless Tone Stability</li>
+                <li>Over-Cleaned AI Noise Filter</li>
+            </ul>
+        </div>
+
+    </div>
+</div>
+
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer-fixed">
+    © 2026 | AudioShield – Deepfake Audio Detection System
+</footer>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Upload JS -->
+<script src="{{ url_for('static', filename='js/upload_audio.js') }}"></script>
+
+</body>
+</html>

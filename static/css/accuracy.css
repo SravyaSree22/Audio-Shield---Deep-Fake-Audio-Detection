@@ -1,0 +1,197 @@
+/* ================= BODY ================= */
+body {
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* ================= HEADER ================= */
+.accuracy-header {
+    text-align: center;
+    padding: 50px 20px 20px;
+}
+
+.accuracy-header h1 {
+    font-size: 34px;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.accuracy-header p {
+    opacity: 0.85;
+    font-size: 15px;
+}
+
+/* ================= STATS ================= */
+.stats-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 40px 20px;
+    flex-wrap: wrap;
+}
+
+.stat-card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    padding: 30px;
+    border-radius: 20px;
+    width: 220px;
+    text-align: center;
+    transition: all 0.4s ease;
+    box-shadow: 0 0 20px rgba(0,255,255,0.25);
+}
+
+.stat-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 45px rgba(0,255,255,0.6);
+}
+
+.stat-card h2 {
+    font-size: 38px;
+    margin: 0;
+    color: #00f2ff;
+}
+
+.stat-card p {
+    margin-top: 8px;
+    font-size: 14px;
+    opacity: 0.85;
+}
+
+/* ================= GRAPH & MATRIX SECTIONS ================= */
+.graphs-section,
+.matrix-section {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 40px 20px;
+    flex-wrap: wrap;
+}
+
+.graph-card,
+.matrix-card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(14px);
+    padding: 25px;
+    border-radius: 20px;
+    width: 450px;
+    text-align: center;
+    transition: all 0.4s ease;
+    box-shadow: 0 0 20px rgba(0,255,255,0.2);
+}
+
+.graph-card:hover,
+.matrix-card:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 50px rgba(0,255,255,0.55);
+}
+
+.graph-card h3,
+.matrix-card h3 {
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+.graph-card img,
+.matrix-card img {
+    width: 100%;
+    border-radius: 15px;
+    margin-top: 10px;
+}
+
+/* ================= ANALYSIS ================= */
+.analysis-card {
+    margin: 60px auto;
+    width: 75%;
+    padding: 35px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(14px);
+    border-radius: 20px;
+    box-shadow: 0 0 35px rgba(0,255,255,0.3);
+    transition: 0.4s;
+}
+
+.analysis-card:hover {
+    box-shadow: 0 0 55px rgba(0,255,255,0.5);
+}
+
+.analysis-card h2 {
+    margin-bottom: 20px;
+}
+
+.analysis-card ul {
+    line-height: 1.9;
+    padding-left: 20px;
+}
+
+.analysis-card li {
+    margin-bottom: 12px;
+    opacity: 0.9;
+}
+
+/* ================= FOOTER ================= */
+footer {
+    text-align: center;
+    padding: 25px;
+    opacity: 0.8;
+    font-size: 14px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+
+    .stat-card {
+        width: 90%;
+    }
+
+    .graph-card,
+    .matrix-card {
+        width: 100%;
+        height: auto;
+    }
+
+    .analysis-card {
+        width: 90%;
+    }
+
+    .accuracy-header h1 {
+        font-size: 26px;
+    }
+}
+.logo {
+    width: 80px;        /* Increased from 45px to 80px - adjust as needed */
+    height: auto;       /* Keeps the image from looking stretched */
+    margin-left: 15px;
+    vertical-align: middle; /* Aligns it nicely with the "AUDIOSHIELD" text */
+    filter: drop-shadow(0 0 5px rgba(0, 255, 255, 0.5)); /* Adds a slight cyan glow */
+}
+.graph-card,
+.matrix-card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(14px);
+    padding: 25px;
+    border-radius: 20px;
+
+    width: 800px;   /* ⬅ Increased from 450px to 650px */
+    text-align: center;
+    transition: all 0.4s ease;
+    box-shadow: 0 0 20px rgba(0,255,255,0.2);
+}
+
+.graph-card:hover,
+.matrix-card:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 50px rgba(0,255,255,0.55);
+}
+.graphs-section,
+.matrix-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;   /* ⬅ Makes them stack cleanly */
+    gap: 40px;
+    padding: 40px 20px;
+}

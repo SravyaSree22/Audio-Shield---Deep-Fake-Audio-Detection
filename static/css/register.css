@@ -1,0 +1,510 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* PAGE */
+.register-body {
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* CONTAINER */
+.register-container {
+    display: flex;
+    height: 100vh;
+}
+
+/* LEFT IMAGE */
+.register-bg {
+    width: 55%;
+    background-image: url("../images/bg-register.png.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* RIGHT SIDE */
+.register-card {
+    width: 45%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+}
+
+/* CARD BOX */
+.register-card form {
+    width: 90%;
+    height: 100%;
+    background: #1e293b;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 0 35px rgba(0, 255, 200, 0.6);
+}
+
+/* TITLE */
+.register-card h2 {
+    color: #042124;
+    margin-bottom: 20px;
+    font-size: 32px;
+    text-shadow: 0 0 12px #00e5ff;
+}
+
+/* INPUTS */
+.register-card input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 18px;
+    border-radius: 10px;
+    border: none;
+    font-size: 16px;
+    background: #0f172a;
+    color: white;
+    box-shadow: 0 0 10px rgba(0, 255, 200, 0.4);
+}
+
+/* BUTTON */
+.register-card button {
+    width: 100%;
+    padding: 14px;
+    border-radius: 25px;
+    border: none;
+    font-size: 18px;
+    font-weight: bold;
+    background: linear-gradient(90deg, #00ffc6, #00bfff);
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+.register-card button:hover {
+    box-shadow: 0 0 25px #00ffc6;
+}
+
+/* LOGIN TEXT */
+.login-text {
+    margin-top: 15px;
+    color: #333;
+}
+
+.login-text a {
+    color: #00796b;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* MESSAGE BOX */
+
+#messageBox {
+    margin-top: 18px;
+    padding: 14px 18px;
+    width: 100%;
+    text-align: center;
+    font-size: 18px;          /* bigger text */
+    font-weight: 600;
+    border-radius: 12px;
+    display: none;            /* hidden by default */
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.success-msg {
+    display: block;
+    background-color: #fff8c4;   /* soft yellow */
+    color: #1b5e20;              /* dark green text */
+    border: 2px solid #cddc39;
+    box-shadow: 0 0 15px rgba(205, 220, 57, 0.8);
+}
+
+
+.error-msg {
+    display: block;
+    background-color: #ffebee;
+    color: #b71c1c;
+    border: 2px solid #ef5350;
+    box-shadow: 0 0 15px rgba(239, 83, 80, 0.7);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* NAVBAR */
+
+.navbar {
+    height: 70px;
+    background: linear-gradient(90deg, #1abc9c, #16a085);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-item {
+    color: yellow;
+    margin-right: 20px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.nav-item:hover {
+    color: white;
+    text-shadow: 0 0 10px yellow;
+}
+
+.title {
+    color: cyan;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.logo {
+    width: 45px;
+    margin-left: 10px;
+}
+
+body {
+    background: linear-gradient(
+        135deg,
+        #e8f5e9,
+        #c8e6c9,
+        #b2dfdb
+    );
+}
+
+.frame-2 {
+    display: flex;
+    width: 100%;
+    height: calc(100vh - 70px); /* navbar height */
+}
+
+.frame-left {
+    width: 100%;
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.frame-right {
+    width: 100%;
+    height: 100%;
+    background-image: url("../images/bg-left.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+/* CARD */
+.welcome-card {
+    width: 80%;
+    max-width: 600px;
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(35, 247, 218, 0.25);
+    animation: floatCard 3s ease-in-out infinite;
+    text-align: left;
+}
+
+.welcome-card h1 {
+    font-size: 36px;
+}
+
+.welcome-card h1 span {
+    color: #16a085;
+}
+
+.welcome-card h2 {
+    margin: 15px 0;
+    color: #2e7d32;
+}
+
+.welcome-card p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #333;
+}
+@keyframes floatCard {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+    100% { transform: translateY(0); }
+}
+
+
+
+.start-btn {
+    margin-top: 25px;
+    padding: 12px 30px;
+    background: #16a085;
+    border: none;
+    color: white;
+    font-size: 16px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+.start-btn:hover {
+    background: #1abc9c;
+    box-shadow: 0 0 20px #1abc9c;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 12px;
+    background: #117a65;
+    color: white;
+    font-size: 14px;
+}
+
+body.register-body {
+    height: 100vh;
+    overflow-y: auto;
+}
+
+
+/*same navbarstyle
+/* ==========================================
+   NAVBAR TEXT STYLE (Matches Image)
+   ========================================== */
+.nav-item {
+    color: #ffff00;             /* Bright yellow from your image */
+    margin-right: 30px;        /* Spacing between items */
+    text-decoration: none;      /* Removes underline */
+    font-weight: 700;           /* Bold look like the screenshot */
+    font-size: 18px;            /* Size to match the scale of the image */
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.3s ease;
+}
+
+/* Hover effect to make it feel interactive */
+.nav-item:hover {
+    color: white;               /* Turns white when you point at it */
+    text-shadow: 0 0 8px rgba(255, 255, 0, 0.7); /* Subtle yellow glow */
+}
+
+/* Active page indicator */
+.nav-item.active {
+    color: white;               
+    border-bottom: 3px solid white; /* Adds a line under the current page */
+    padding-bottom: 5px;
+}
+
+/*password eye icon
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* LAYOUT */
+.register-body {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #f4f7f6;
+}
+
+/* NAVBAR (Exactly like Index) */
+.navbar {
+    height: 70px;
+    background: linear-gradient(90deg, #1abc9c, #16a085);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    z-index: 1000;
+}
+
+.nav-left, .nav-right {
+    display: flex;
+    align-items: center;
+}
+
+.nav-item {
+    color: yellow;
+    margin-right: 20px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-item.active {
+    color: white;
+    border-bottom: 2px solid yellow;
+}
+
+.nav-item:hover {
+    color: white;
+    text-shadow: 0 0 10px yellow;
+}
+
+.title {
+    color: cyan;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.logo {
+    width: 45px;
+    margin-left: 10px;
+}
+
+/* MAIN CONTAINER */
+.register-container {
+    display: flex;
+    flex: 1;
+}
+
+.register-bg {
+    width: 55%;
+    background-image: url("../images/bg-register.png.png");
+    background-size: cover;
+    background-position: center;
+}
+
+.register-card {
+    width: 45%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+}
+
+.form-box {
+    width: 85%;
+    background: #1e293b;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 0 35px rgba(0, 255, 200, 0.4);
+}
+
+.form-box h2 {
+    color: #00ffc6;
+    margin-bottom: 25px;
+    font-size: 30px;
+    text-align: center;
+}
+
+/* INPUTS & EYE ICON */
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.form-box input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 18px;
+    border-radius: 10px;
+    border: none;
+    background: #0f172a;
+    color: white;
+    font-size: 16px;
+    box-shadow: 0 0 10px rgba(0, 255, 200, 0.2);
+}
+
+.toggle-password {
+    position: absolute;
+    right: 15px;
+    top: 18px;
+    color: #00ffc6;
+    cursor: pointer;
+    z-index: 10;
+}
+
+/* BUTTON */
+.form-box button {
+    width: 100%;
+    padding: 14px;
+    border-radius: 25px;
+    border: none;
+    font-size: 18px;
+    font-weight: bold;
+    background: linear-gradient(90deg, #00ffc6, #00bfff);
+    cursor: pointer;
+    transition: 0.4s;
+    margin-top: 10px;
+}
+
+.form-box button:hover {
+    box-shadow: 0 0 25px #00ffc6;
+    transform: scale(1.02);
+}
+
+.login-text {
+    margin-top: 20px;
+    text-align: center;
+    color: #292e33;
+}
+
+.login-text a {
+    color: #0015ff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 15px;
+    background: #117a65;
+    color: white;
+    font-size: 14px;
+}
+/* Container for the input and the eye */
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+/* Adjusting the input to ensure text doesn't overlap the eye */
+.form-box .password-wrapper input {
+    padding-right: 45px; /* Space for the eye icon */
+}
+
+/* The Eye Icon Style */
+.toggle-password {
+    position: absolute;
+    right: 15px;
+    top: 15px; /* Adjust based on your input padding */
+    color: #00ffc6;
+    cursor: pointer;
+    font-size: 18px;
+    z-index: 10;
+    transition: 0.3s;
+}
+
+.toggle-password:hover {
+    text-shadow: 0 0 10px #00ffc6;
+    transform: scale(1.1);
+}
+.logo {
+    width: 80px;        /* Increased from 45px to 80px - adjust as needed */
+    height: auto;       /* Keeps the image from looking stretched */
+    margin-left: 15px;
+    vertical-align: middle; /* Aligns it nicely with the "AUDIOSHIELD" text */
+    filter: drop-shadow(0 0 5px rgba(0, 255, 255, 0.5)); /* Adds a slight cyan glow */
+}

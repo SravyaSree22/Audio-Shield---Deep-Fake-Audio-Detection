@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About Project | AudioShield</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* ================= MAIN LAYOUT ================= */
+        .about-container {
+            display: flex;
+            height: 85vh;
+            padding: 40px;
+            gap: 40px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ================= LEFT CARD ================= */
+        .about-card {
+            width: 45%;
+            height: 100%;
+            overflow-y: auto;
+            padding: 30px;
+            border-radius: 20px;
+
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.2);
+
+            box-shadow: 0 0 25px rgba(0,255,255,0.3);
+            transition: 0.4s ease-in-out;
+        }
+
+        .about-card:hover {
+            box-shadow: 0 0 45px rgba(0,255,255,0.6);
+            transform: translateY(-5px);
+        }
+
+        .about-card h2 {
+            margin-top: 0;
+            font-weight: 600;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .about-card p {
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .about-card ul {
+            padding-left: 20px;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .about-card::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .about-card::-webkit-scrollbar-thumb {
+            background: #00f2ff;
+            border-radius: 10px;
+        }
+
+        /* ================= RIGHT IMAGE ================= */
+        .workflow-section {
+            width: 45%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: float 5s ease-in-out infinite;
+        }
+
+        .workflow-section img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 0 40px rgba(0,255,255,0.4);
+            transition: 0.4s;
+        }
+
+        .workflow-section img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 60px rgba(0,255,255,0.7);
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            font-size: 13px;
+            background: rgba(0,0,0,0.4);
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR (SAME AS INDEX) ================= -->
+<nav class="navbar">
+    <div class="nav-left">
+        <a href="/" class="nav-item">Home</a>
+        <a href="/about" class="nav-item active">About Project</a>
+        <a href="/register" class="nav-item">Register</a>
+        <a href="/dashboard" class="nav-item">Dashboard</a>
+        <a href="/login" class="nav-item">Login</a>
+        <a href="/accuracy" class="nav-item">Accuracy</a>
+    </div>
+
+    <div class="nav-right">
+        <span class="title">AUDIOSHIELD</span>
+        <img src="{{ url_for('static', filename='images/logo.png.png') }}" class="logo">
+    </div>
+</nav>
+
+
+<!-- ================= CONTENT ================= -->
+<div class="about-container">
+
+    <!-- LEFT SIDE SCROLL CARD -->
+    <div class="about-card">
+
+        <h2>About AudioShield</h2>
+
+        <p>
+            AudioShield is an AI-powered deepfake audio detection system designed
+            to analyze voice recordings and determine whether they are authentic
+            or synthetically generated. The system uses advanced deep learning
+            models combining Convolutional Neural Networks (CNN) and
+            Bidirectional LSTM architectures.
+        </p>
+
+        <h3>Project Instructions</h3>
+        <p>
+            1. Register or login into the system.<br>
+            2. Upload a voice recording (.wav format).<br>
+            3. View authenticity result with confidence score and visual analysis.
+        </p>
+
+        <h3>Technologies Used</h3>
+        <ul>
+            <li>Python & Flask (Backend)</li>
+            <li>TensorFlow / Keras (Deep Learning)</li>
+            <li>Librosa (Audio Processing)</li>
+            <li>HTML5, CSS3, SCSS Animation</li>
+            <li>Mel-Spectrogram Feature Extraction</li>
+        </ul>
+
+        <h3>How It Works</h3>
+        <ul>
+            <li>User uploads an audio file</li>
+            <li>Audio is preprocessed & normalized</li>
+            <li>Mel-Spectrogram features are extracted</li>
+            <li>CNN analyzes spatial frequency patterns</li>
+            <li>BiLSTM captures temporal voice patterns</li>
+            <li>Model predicts Real or Deepfake</li>
+            <li>Confidence score is generated</li>
+        </ul>
+
+        <h3>System Workflow</h3>
+        <p>
+            The diagram on the right shows the complete process flow —
+            from login authentication to audio preprocessing, feature extraction,
+            AI prediction, and final report generation.
+        </p>
+
+    </div>
+
+
+    <!-- RIGHT SIDE IMAGE -->
+    <div class="workflow-section">
+        <img src="{{ url_for('static', filename='images/workflow.png') }}" alt="Workflow" width="300" height="600">
+    </div>
+
+</div>
+
+<footer>
+    © 2026 | AudioShield – Deepfake Audio Detection System
+</footer>
+
+</body>
+</html>

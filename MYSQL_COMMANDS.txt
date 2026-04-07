@@ -1,0 +1,526 @@
+================================================================================
+                        MYSQL COMMANDS REFERENCE GUIDE
+================================================================================
+
+================================================================================
+1. STARTING & STOPPING MYSQL SERVICE
+================================================================================
+
+START MYSQL SERVICE:
+    net start MySQL80
+
+STOP MYSQL SERVICE:
+    net stop MySQL80
+
+RESTART MYSQL SERVICE:
+    net stop MySQL80 && net start MySQL80
+
+CHECK MYSQL STATUS:
+    tasklist | findstr /i mysql
+
+================================================================================
+2. CONNECTING TO MYSQL
+================================================================================
+
+LOGIN WITHOUT PASSWORD:
+    mysql -u root
+
+LOGIN WITH PASSWORD:
+    mysql -u root -p
+    (Then enter your password)
+
+LOGIN WITH PASSWORD IN COMMAND (NOT RECOMMENDED):
+    mysql -u root -pYourPassword
+
+LOGIN TO SPECIFIC DATABASE:
+    mysql -u root -p -D database_name
+
+EXIT MYSQL:
+    EXIT;
+    or
+    QUIT;
+
+================================================================================
+3. CREATE DATABASE
+================================================================================
+
+CREATE A NEW DATABASE:
+    CREATE DATABASE database_name;
+
+CREATE DATABASE IF NOT EXISTS:
+    CREATE DATABASE IF NOT EXISTS database_name;
+
+CREATE DATABASE WITH CHARSET:
+    CREATE DATABASE database_name CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+LIST ALL DATABASES:
+    SHOW DATABASES;
+
+================================================================================
+4. SELECT & USE DATABASE
+================================================================================
+
+USE/SELECT A DATABASE:
+    USE database_name;
+
+SHOW CURRENT DATABASE:
+    SELECT DATABASE();
+
+================================================================================
+5. DROP/DELETE DATABASE
+================================================================================
+
+DELETE A DATABASE:
+    DROP DATABASE database_name;
+
+DELETE DATABASE IF EXISTS:
+    DROP DATABASE IF EXISTS database_name;
+
+================================================================================
+6. CREATE TABLE
+================================================================================
+
+CREATE A BASIC TABLE:
+    CREATE TABLE table_name (
+        column1 INT,
+        column2 VARCHAR(100),
+        column3 DATE
+    );
+
+CREATE TABLE WITH PRIMARY KEY:
+    CREATE TABLE users (
+        id INT PRIMARY KEY AUTO_INCREMENT,
+        username VARCHAR(50) NOT NULL UNIQUE,
+        email VARCHAR(100) NOT NULL,
+        password VARCHAR(255) NOT NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    );
+
+CREATE TABLE WITH FOREIGN KEY:
+    CREATE TABLE posts (
+        id INT PRIMARY KEY AUTO_INCREMENT,
+        user_id INT NOT NULL,
+        title VARCHAR(200),
+        content TEXT,
+        FOREIGN KEY (user_id) REFERENCES users(id)
+    );
+
+CREATE TABLE IF NOT EXISTS:
+    CREATE TABLE IF NOT EXISTS table_name (
+        id INT PRIMARY KEY AUTO_INCREMENT,
+        name VARCHAR(100)
+    );
+
+LIST ALL TABLES IN DATABASE:
+    SHOW TABLES;
+
+SHOW TABLE STRUCTURE:
+    DESCRIBE table_name;
+    or
+    DESC table_name;
+
+SHOW CREATE TABLE STATEMENT:
+    SHOW CREATE TABLE table_name;
+
+================================================================================
+7. RENAME TABLE
+================================================================================
+
+RENAME A TABLE:
+    RENAME TABLE old_table_name TO new_table_name;
+
+    or
+
+    ALTER TABLE old_table_name RENAME TO new_table_name;
+
+    or
+
+    ALTER TABLE old_table_name RENAME AS new_table_name;
+
+================================================================================
+8. DROP/DELETE TABLE
+================================================================================
+
+DELETE A TABLE:
+    DROP TABLE table_name;
+
+DELETE TABLE IF EXISTS:
+    DROP TABLE IF EXISTS table_name;
+
+DELETE ALL RECORDS FROM TABLE (KEEP STRUCTURE):
+    TRUNCATE TABLE table_name;
+
+================================================================================
+9. ALTER TABLE (MODIFY STRUCTURE)
+================================================================================
+
+ADD A COLUMN:
+    ALTER TABLE table_name ADD COLUMN new_column VARCHAR(100);
+
+ADD COLUMN AT SPECIFIC POSITION:
+    ALTER TABLE table_name ADD COLUMN new_column VARCHAR(100) AFTER existing_column;
+
+DROP A COLUMN:
+    ALTER TABLE table_name DROP COLUMN column_name;
+
+RENAME A COLUMN:
+    ALTER TABLE table_name RENAME COLUMN old_column TO new_column;
+
+    or
+
+    ALTER TABLE table_name CHANGE old_column new_column VARCHAR(100);
+
+MODIFY COLUMN DATA TYPE:
+    ALTER TABLE table_name MODIFY COLUMN column_name NEW_DATA_TYPE;
+
+ADD PRIMARY KEY:
+    ALTER TABLE table_name ADD PRIMARY KEY (column_name);
+
+ADD UNIQUE CONSTRAINT:
+    ALTER TABLE table_name ADD UNIQUE (column_name);
+
+================================================================================
+10. INSERT (CREATE/ADD RECORDS)
+================================================================================
+
+INSERT SINGLE RECORD:
+    INSERT INTO table_name (column1, column2, column3) 
+    VALUES ('value1', 'value2', 'value3');
+
+INSERT MULTIPLE RECORDS:
+    INSERT INTO table_name (column1, column2, column3) 
+    VALUES 
+        ('value1', 'value2', 'value3'),
+        ('value4', 'value5', 'value6'),
+        ('value7', 'value8', 'value9');
+
+INSERT WITHOUT SPECIFYING COLUMNS (ALL COLUMNS):
+    INSERT INTO table_name 
+    VALUES ('value1', 'value2', 'value3');
+
+INSERT WITH AUTO_INCREMENT (SKIP ID):
+    INSERT INTO users (username, email, password) 
+    VALUES ('john', 'john@example.com', 'password123');
+
+INSERT FROM ANOTHER TABLE:
+    INSERT INTO table_name1 (col1, col2) 
+    SELECT col1, col2 FROM table_name2;
+
+================================================================================
+11. SELECT (READ/VIEW RECORDS)
+================================================================================
+
+SELECT ALL RECORDS:
+    SELECT * FROM table_name;
+
+SELECT SPECIFIC COLUMNS:
+    SELECT column1, column2 FROM table_name;
+
+SELECT WITH LIMIT:
+    SELECT * FROM table_name LIMIT 10;
+
+SELECT WITH OFFSET:
+    SELECT * FROM table_name LIMIT 5 OFFSET 10;
+
+SELECT WITH WHERE CONDITION:
+    SELECT * FROM table_name WHERE column_name = 'value';
+
+SELECT WITH MULTIPLE CONDITIONS:
+    SELECT * FROM table_name WHERE column1 = 'value1' AND column2 = 'value2';
+
+SELECT WITH OR:
+    SELECT * FROM table_name WHERE column1 = 'value1' OR column2 = 'value2';
+
+SELECT WITH LIKE (PATTERN MATCHING):
+    SELECT * FROM table_name WHERE column_name LIKE '%search%';
+
+SELECT WITH IN:
+    SELECT * FROM table_name WHERE column_name IN ('value1', 'value2', 'value3');
+
+SELECT WITH BETWEEN:
+    SELECT * FROM table_name WHERE column_name BETWEEN value1 AND value2;
+
+SELECT DISTINCT (REMOVE DUPLICATES):
+    SELECT DISTINCT column_name FROM table_name;
+
+SELECT WITH ORDER BY (SORT):
+    SELECT * FROM table_name ORDER BY column_name ASC;
+    (ASC = ascending, DESC = descending)
+
+SELECT WITH GROUP BY:
+    SELECT column1, COUNT(*) FROM table_name GROUP BY column1;
+
+SELECT WITH HAVING:
+    SELECT column1, COUNT(*) as count FROM table_name 
+    GROUP BY column1 HAVING count > 5;
+
+SELECT WITH JOIN:
+    SELECT * FROM table1 
+    INNER JOIN table2 ON table1.id = table2.user_id;
+
+SELECT WITH COUNT:
+    SELECT COUNT(*) FROM table_name;
+
+SELECT WITH SUM:
+    SELECT SUM(column_name) FROM table_name;
+
+SELECT WITH AVG:
+    SELECT AVG(column_name) FROM table_name;
+
+SELECT WITH MIN/MAX:
+    SELECT MIN(column_name), MAX(column_name) FROM table_name;
+
+================================================================================
+12. UPDATE (MODIFY RECORDS)
+================================================================================
+
+UPDATE ALL RECORDS:
+    UPDATE table_name SET column_name = 'new_value';
+
+UPDATE WITH WHERE CONDITION:
+    UPDATE table_name SET column_name = 'new_value' WHERE id = 1;
+
+UPDATE MULTIPLE COLUMNS:
+    UPDATE table_name SET column1 = 'value1', column2 = 'value2' WHERE id = 1;
+
+UPDATE WITH WHERE AND MULTIPLE CONDITIONS:
+    UPDATE table_name 
+    SET column_name = 'new_value' 
+    WHERE column1 = 'value1' AND column2 = 'value2';
+
+INCREMENT A VALUE:
+    UPDATE table_name SET column_name = column_name + 1 WHERE id = 1;
+
+UPDATE FROM ANOTHER TABLE:
+    UPDATE table1 SET column1 = (SELECT column1 FROM table2 WHERE table2.id = table1.id);
+
+================================================================================
+13. DELETE (REMOVE RECORDS)
+================================================================================
+
+DELETE ALL RECORDS (DANGEROUS!):
+    DELETE FROM table_name;
+
+DELETE WITH WHERE CONDITION:
+    DELETE FROM table_name WHERE id = 1;
+
+DELETE WITH MULTIPLE CONDITIONS:
+    DELETE FROM table_name WHERE column1 = 'value1' AND column2 = 'value2';
+
+DELETE WITH IN:
+    DELETE FROM table_name WHERE id IN (1, 2, 3, 4, 5);
+
+DELETE WITH LIKE:
+    DELETE FROM table_name WHERE column_name LIKE '%search%';
+
+CLEAR TABLE (FAST - RESETS AUTO_INCREMENT):
+    TRUNCATE TABLE table_name;
+
+================================================================================
+14. INDEXES (IMPROVE PERFORMANCE)
+================================================================================
+
+CREATE INDEX:
+    CREATE INDEX index_name ON table_name (column_name);
+
+CREATE UNIQUE INDEX:
+    CREATE UNIQUE INDEX index_name ON table_name (column_name);
+
+CREATE COMPOSITE INDEX (MULTIPLE COLUMNS):
+    CREATE INDEX index_name ON table_name (column1, column2);
+
+DROP INDEX:
+    DROP INDEX index_name ON table_name;
+
+LIST INDEXES:
+    SHOW INDEXES FROM table_name;
+
+================================================================================
+15. VIEW (VIRTUAL TABLE)
+================================================================================
+
+CREATE VIEW:
+    CREATE VIEW view_name AS 
+    SELECT column1, column2 FROM table_name WHERE condition;
+
+SELECT FROM VIEW:
+    SELECT * FROM view_name;
+
+DROP VIEW:
+    DROP VIEW view_name;
+
+================================================================================
+16. USERS & PERMISSIONS
+================================================================================
+
+CREATE NEW USER:
+    CREATE USER 'username'@'localhost' IDENTIFIED BY 'password';
+
+GRANT PERMISSIONS:
+    GRANT ALL PRIVILEGES ON database_name.* TO 'username'@'localhost';
+
+GRANT SPECIFIC PERMISSIONS:
+    GRANT SELECT, INSERT, UPDATE ON database_name.* TO 'username'@'localhost';
+
+REVOKE PERMISSIONS:
+    REVOKE ALL PRIVILEGES ON database_name.* FROM 'username'@'localhost';
+
+FLUSH PRIVILEGES (APPLY CHANGES):
+    FLUSH PRIVILEGES;
+
+DROP USER:
+    DROP USER 'username'@'localhost';
+
+================================================================================
+17. BACKUP & EXPORT
+================================================================================
+
+BACKUP ENTIRE DATABASE:
+    mysqldump -u root -p database_name > backup.sql
+    (Enter password when prompted)
+
+BACKUP ALL DATABASES:
+    mysqldump -u root -p --all-databases > all_databases.sql
+
+BACKUP SPECIFIC TABLE:
+    mysqldump -u root -p database_name table_name > table_backup.sql
+
+BACKUP WITHOUT PASSWORD (NOT RECOMMENDED):
+    mysqldump -u root -pPassword database_name > backup.sql
+
+================================================================================
+18. RESTORE FROM BACKUP
+================================================================================
+
+RESTORE DATABASE:
+    mysql -u root -p database_name < backup.sql
+
+RESTORE ALL DATABASES:
+    mysql -u root -p < all_databases.sql
+
+================================================================================
+19. USEFUL QUERIES FOR AUDIO_SHIELD PROJECT
+================================================================================
+
+CREATE USERS TABLE:
+    CREATE TABLE users (
+        id INT PRIMARY KEY AUTO_INCREMENT,
+        username VARCHAR(50) NOT NULL UNIQUE,
+        email VARCHAR(100) NOT NULL UNIQUE,
+        password VARCHAR(255) NOT NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    );
+
+CREATE POSTS/AUDIO TABLE:
+    CREATE TABLE audio_files (
+        id INT PRIMARY KEY AUTO_INCREMENT,
+        user_id INT NOT NULL,
+        title VARCHAR(200) NOT NULL,
+        description TEXT,
+        file_path VARCHAR(255),
+        uploaded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+    );
+
+INSERT NEW USER:
+    INSERT INTO users (username, email, password) 
+    VALUES ('john_doe', 'john@example.com', 'hashed_password_here');
+
+GET ALL USERS:
+    SELECT * FROM users;
+
+GET USER BY EMAIL:
+    SELECT * FROM users WHERE email = 'john@example.com';
+
+UPDATE USER PASSWORD:
+    UPDATE users SET password = 'new_hashed_password' WHERE id = 1;
+
+GET ALL AUDIO FILES FROM USER:
+    SELECT * FROM audio_files WHERE user_id = 1;
+
+DELETE USER (AND THEIR FILES):
+    DELETE FROM users WHERE id = 1;
+
+COUNT TOTAL USERS:
+    SELECT COUNT(*) as total_users FROM users;
+
+COUNT USER'S AUDIO FILES:
+    SELECT COUNT(*) as total_files FROM audio_files WHERE user_id = 1;
+
+================================================================================
+20. COMMON DATA TYPES
+================================================================================
+
+INT                 - Integer numbers
+BIGINT              - Large integer numbers
+FLOAT/DOUBLE        - Decimal numbers
+DECIMAL(10,2)       - Precise decimal (10 digits, 2 after decimal)
+VARCHAR(255)        - Variable length text (max 255 chars)
+CHAR(10)            - Fixed length text (10 chars)
+TEXT                - Large text data
+LONGTEXT            - Very large text data
+DATE                - Date format (YYYY-MM-DD)
+TIME                - Time format (HH:MM:SS)
+DATETIME            - Date and time (YYYY-MM-DD HH:MM:SS)
+TIMESTAMP           - Timestamp (auto-updated)
+BOOLEAN/TINYINT(1)  - True/False values
+BLOB                - Binary large objects (images, files)
+
+================================================================================
+21. CONSTRAINTS
+================================================================================
+
+PRIMARY KEY         - Unique identifier
+NOT NULL            - Cannot be empty
+UNIQUE              - No duplicate values
+DEFAULT 'value'     - Default value if not specified
+AUTO_INCREMENT      - Auto-increment numbers
+FOREIGN KEY         - Reference to another table
+CHECK               - Validate data conditions
+
+================================================================================
+EXAMPLE: COMPLETE PROJECT SETUP
+================================================================================
+
+-- Create Database
+CREATE DATABASE audio_shield;
+
+-- Use Database
+USE audio_shield;
+
+-- Create Users Table
+CREATE TABLE users (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Create Audio Files Table
+CREATE TABLE audio_files (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    user_id INT NOT NULL,
+    title VARCHAR(200),
+    file_path VARCHAR(255),
+    uploaded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- Insert Sample User
+INSERT INTO users (username, email, password) 
+VALUES ('testuser', 'test@example.com', 'password123');
+
+-- View All Users
+SELECT * FROM users;
+
+-- Update User
+UPDATE users SET username = 'newname' WHERE id = 1;
+
+-- Delete User
+DELETE FROM users WHERE id = 1;
+
+================================================================================
+                            END OF COMMANDS REFERENCE
+================================================================================

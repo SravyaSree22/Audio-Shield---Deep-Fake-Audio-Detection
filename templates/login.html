@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login | AudioShield</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body class="login-page">
+
+<nav class="navbar">
+    <div class="nav-left">
+        <a href="/" class="nav-item">Home</a>
+        <a href="/about" class="nav-item">About Project</a>
+        <a href="/register" class="nav-item">Register</a>
+        <a href="/dashboard" class="nav-item">Dashboard</a>
+        <a href="/login" class="nav-item active">Login</a>
+        
+        
+        <a href="/accuracy" class="nav-item">Accuracy</a>
+    </div>
+    <div class="nav-right">
+        <span class="title">AUDIOSHIELD</span>
+        <img src="{{ url_for('static', filename='images/logo.png.png') }}" class="logo">
+    </div>
+</nav>
+
+<div class="login-container">
+    <div class="shape"></div>
+    <div class="shape"></div>
+
+    <div class="login-card">
+        <h2>Login</h2>
+        <form id="loginForm">
+            <div class="input-group">
+                <input type="email" id="email" placeholder="Email Address" required>
+            </div>
+            <!-- <div class="input-group">
+                <input type="password" id="password" placeholder="Password" required>
+            </div> -->
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<div class="input-group password-wrapper">
+    <input type="password" id="password" placeholder="Password" required>
+    <i class="fa-solid fa-eye toggle-password" onclick="togglePass('password', this)"></i>
+</div>
+            <button type="submit" class="login-btn">Verify Identity</button>
+        </form>
+        
+        <p class="switch-text">New here? <a href="/register">Create an account</a></p>
+        
+        <div id="messageBox"></div>
+    </div>
+</div>
+
+<footer>
+    © 2026 | AudioShield – Deepfake Audio Detection System
+</footer>
+
+<script src="{{ url_for('static', filename='js/login.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+.login-container {
+    height: calc(100vh - 114px); /* Fits between nav and footer */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #aaf3d5; /* Dark background to make yellow glow pop */
+    position: relative;
+    overflow: hidden;
+}
+
+/* Floating Glowing Shapes */
+.shape {
+    position: absolute;
+    filter: blur(80px);
+    border-radius: 50%;
+    z-index: 0;
+}
+.shape:nth-child(1) {
+    width: 300px;
+    height: 300px;
+    background: rgba(15, 74, 184, 0.2);
+    top: -50px;
+    left: -50px;
+}
+.shape:nth-child(2) {
+    width: 250px;
+    height: 250px;
+    background: rgba(255, 165, 0, 0.15);
+    bottom: -50px;
+    right: -50px;
+}
+
+.login-card {
+    background: rgba(30, 59, 42, 0.8);
+    backdrop-filter: blur(10px);
+    padding: 50px;
+    border-radius: 25px;
+    width: 100%;
+    max-width: 450px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    z-index: 1;
+}
+
+.login-card h2 {
+    color: #ffcc00; /* Nice Light Yellow */
+    margin-bottom: 30px;
+    font-size: 28px;
+    text-shadow: 0 0 15px rgba(255, 204, 0, 0.6);
+}
+
+.input-group input {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    border: 1px solid #334155;
+    background: #0f172a;
+    color: white;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+/* Glow on Focus/Hover */
+.input-group input:focus, .input-group input:hover {
+    outline: none;
+    border-color: #ffcc00;
+    box-shadow: 0 0 15px rgba(255, 204, 0, 0.4);
+}
+
+.login-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(90deg, #ffcc00, #ff9900);
+    border: none;
+    border-radius: 12px;
+    color: #000;
+    font-weight: 700;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+.login-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(255, 204, 0, 0.6);
+}
+
+#messageBox {
+    margin-top: 20px;
+    padding: 10px;
+    border-radius: 8px;
+    display: none;
+    font-weight: bold;
+}
+/* Container for the text below the button */
+.switch-text {
+    margin-top: 25px;
+    color: #cbd5e1; /* Soft grey-blue for the main text */
+    font-size: 14px;
+}
+
+/* The "Create an account" link */
+.switch-text a {
+    color: #00f2ff; /* Electric Cyan - looks amazing with the yellow theme */
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s ease;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+/* Glow effect on hover */
+.switch-text a:hover {
+    color: #ffffff;
+    background: rgba(0, 242, 255, 0.2); /* Soft cyan glow background */
+    text-shadow: 0 0 10px #00f2ff, 0 0 20px #00f2ff;
+}
+
+.success-msg { color: #4ade80; text-shadow: 0 0 10px #4ade80; }
+.error-msg { color: #f87171; text-shadow: 0 0 10px #f87171; }
+
+/* Container for the eye positioning */
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+/* Ensure text doesn't hide behind the eye */
+.password-wrapper input {
+    padding-right: 45px !important; 
+}
+
+/* The Eye Icon - Yellow Glow Style */
+.toggle-password {
+    position: absolute;
+    right: 15px;
+    top: 15px; /* Adjust if your input height changes */
+    color: #ffcc00; /* Matches your yellow theme */
+    cursor: pointer;
+    font-size: 18px;
+    z-index: 10;
+    transition: 0.3s ease;
+}
+
+.toggle-password:hover {
+    color: #ffffff;
+    text-shadow: 0 0 10px #ffcc00, 0 0 20px #ffcc00;
+    transform: scale(1.1);
+}
+.logo {
+    width: 80px;        /* Increased from 45px to 80px - adjust as needed */
+    height: auto;       /* Keeps the image from looking stretched */
+    margin-left: 15px;
+    vertical-align: middle; /* Aligns it nicely with the "AUDIOSHIELD" text */
+    filter: drop-shadow(0 0 5px rgba(0, 255, 255, 0.5)); /* Adds a slight cyan glow */
+}
+
+
+/*chatgpt code*/
+
